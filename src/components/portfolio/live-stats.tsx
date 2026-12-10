@@ -40,8 +40,7 @@ export function LiveStats() {
     load();
   }, []);
 
-  const items = stats && stats.source !== "fallback"
-    && stats.source !== "fallback" ? [
+  const items = stats && stats.source !== "fallback" ? [
         {
           icon: Users,
           label: "Followers",

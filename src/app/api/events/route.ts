@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
+import { hashIp } from "@/lib/ip-privacy";
 import { isAdminAuthorized, NOINDEX_HEADERS } from "@/lib/admin-auth";
 import { projects } from "@/lib/portfolio-data";
 
@@ -15,6 +16,7 @@ const ALLOWED_TYPES = [
   "page_nav",
   "project_card_click",
   "project_modal_open",
+  "project_screenshot_click",
   "modal_nav",
   "project_share",
   "project_live_click",
@@ -54,6 +56,7 @@ const EventSchema = z.object({
  * usage tracking without enabling spam.
  */
 export async function POST(request: Request) {
+  // Raw IP: used only for the in-memory rate limit, never persisted.
   const ip = getClientIp(request);
   const rl = rateLimit(ip, { max: 30, windowMs: 60_000, scope: "events" });
   if (!rl.ok) {
@@ -85,12 +88,14 @@ export async function POST(request: Request) {
   }
 
   try {
+    // Privacy: only the truncated HMAC of the IP is stored, never the raw
+    // address — see src/lib/ip-privacy.ts.
     const event = await db.event.create({
       data: {
         type: parsed.data.type,
         slug: parsed.data.slug ?? "",
         label: parsed.data.label ?? "",
-        ip,
+        ip: await hashIp(ip),
       },
       select: { id: true, createdAt: true },
     });

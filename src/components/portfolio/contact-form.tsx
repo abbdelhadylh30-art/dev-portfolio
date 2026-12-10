@@ -39,7 +39,10 @@ const ContactSchema = z.object({
     .max(100, "Name is too long"),
   email: z.string().email("Enter a valid email").max(160),
   subject: z.string().max(200, "Subject is too long").optional().or(z.literal("")),
-  projectType: z.enum(PROJECT_TYPES).default(PROJECT_TYPES[0]),
+  // No `.default()` here: the form always sends an explicit value (see
+  // DEFAULTS + the pill selector), so the zod input and output types stay
+  // identical — required for @hookform/resolvers v5 + react-hook-form.
+  projectType: z.enum(PROJECT_TYPES),
   body: z
     .string()
     .min(10, "Message must be at least 10 characters")

@@ -2,11 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   ...(process.env.VERCEL ? {} : { output: "standalone" as const }),
-  /* config options here */
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  reactStrictMode: false,
+  // TypeScript errors fail the build — `ignoreBuildErrors` was removed so
+  // type regressions can never silently ship. All `tsc --noEmit` errors are
+  // fixed as of the audit follow-up; keep it this way.
+  reactStrictMode: true,
   /**
    * The /api/og image route reads its fonts from `public/fonts/` at runtime.
    * On serverless (Vercel) those files only exist inside the function bundle

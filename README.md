@@ -47,8 +47,14 @@ Optional env vars (`.env`):
 ```bash
 DATABASE_URL="file:./db/custom.db"   # contact inbox + analytics + /now editor
 GITHUB_TOKEN="ghp_..."               # 60 → 5000 req/hr for live repo data
-PORTFOLIO_ADMIN_TOKEN="..."          # unlocks ?admin=1 (defaults to a dev token)
+PORTFOLIO_ADMIN_TOKEN="..."          # unlocks ?admin=1 (no default — unset = admin disabled)
+IP_HASH_SALT="..."                   # optional; per-deployment salt for hashed analytics IPs
 ```
+
+Admin auth: the dashboard exchanges the token once for an HttpOnly,
+SameSite=Strict session cookie (`/api/admin/session`); the raw token is
+never stored in the browser. Rotating `PORTFOLIO_ADMIN_TOKEN` invalidates
+all sessions immediately.
 
 ## Deploy
 

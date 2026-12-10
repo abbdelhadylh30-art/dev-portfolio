@@ -110,7 +110,10 @@ type NowHistoryEntry = {
   updatedAt: string;
 };
 
-const TOKEN_KEY = "portfolio-admin-token";
+// Legacy key from the pre-cookie dashboard: the raw token used to be saved
+// in localStorage (readable by any XSS). The key is purged on mount; auth
+// now lives in an HttpOnly cookie set by POST /api/admin/session.
+const LEGACY_TOKEN_KEY = "portfolio-admin-token";
 
 function relativeTime(iso: string) {
   const then = new Date(iso).getTime();
@@ -467,13 +470,7 @@ function Sparkline({
   );
 }
 
-function AnalyticsTab({
-  token,
-  onRefresh,
-}: {
-  token: string;
-  onRefresh: () => void;
-}) {
+function AnalyticsTab({ onRefresh }: { onRefresh: () => void }) {
   const [data, setData] = React.useState<AnalyticsSummary | null>(null);
   const [chartMode, setChartMode] = React.useState<"overlay" | "stacked">("overlay");
   const [loading, setLoading] = React.useState(false);
@@ -483,11 +480,10 @@ function AnalyticsTab({
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/events", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      // Cookie-auth — no Authorization header, no client-stored token.
+      const res = await fetch("/api/events");
       if (res.status === 401) {
-        setError("Unauthorized — token revoked.");
+        setError("Unauthorized — session expired. Re-open the dashboard.");
         return;
       }
       if (!res.ok) {
@@ -501,7 +497,7 @@ function AnalyticsTab({
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, []);
 
   React.useEffect(() => {
     void fetch_();
@@ -766,13 +762,7 @@ function AnalyticsTab({
  * Loads the active Now content from /api/now, lets the admin edit the
  * markdown body, and POSTs to /api/now on save.
  */
-function NowTab({
-  token,
-  onRefresh,
-}: {
-  token: string;
-  onRefresh: () => void;
-}) {
+function NowTab({ onRefresh }: { onRefresh: () => void }) {
   const { toast } = useToast();
   const [payload, setPayload] = React.useState<NowPayload | null>(null);
   const [body, setBody] = React.useState("");
@@ -795,8 +785,8 @@ function NowTab({
     setLoading(true);
     setError(null);
     try {
+      // Cookie-auth — no Authorization header, no client-stored token.
       const res = await fetch("/api/now", {
-        headers: { Authorization: `Bearer ${token}` },
         cache: "no-store",
       });
       if (!res.ok) {
@@ -813,7 +803,7 @@ function NowTab({
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, []);
 
   const fetchHistory = React.useCallback(
     async (opts?: { append?: boolean; offset?: number }) => {
@@ -825,7 +815,6 @@ function NowTab({
         const res = await fetch(
           `/api/now?history=1&limit=10&offset=${offset}`,
           {
-            headers: { Authorization: `Bearer ${token}` },
             cache: "no-store",
           }
         );
@@ -860,7 +849,7 @@ function NowTab({
         setHistoryLoadingMore(false);
       }
     },
-    [token, toast]
+    [toast]
   );
 
   const onLoadMoreHistory = async () => {
@@ -872,10 +861,7 @@ function NowTab({
     try {
       const res = await fetch("/api/now", {
         method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: entry.id }),
       });
       if (res.status === 401) {
@@ -950,14 +936,11 @@ function NowTab({
     try {
       const res = await fetch("/api/now", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ body, blurb }),
       });
       if (res.status === 401) {
-        setError("Unauthorized — token revoked.");
+        setError("Unauthorized — session expired. Re-open the dashboard.");
         return;
       }
       if (!res.ok) {
@@ -1002,16 +985,13 @@ function NowTab({
     try {
       const res = await fetch("/api/now", {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: entry.id }),
       });
       if (res.status === 401) {
         toast({
           title: "Unauthorized",
-          description: "Token revoked.",
+          description: "Session expired. Re-open the dashboard.",
           variant: "destructive",
         });
         return;
@@ -1418,61 +1398,81 @@ export function AdminDashboard() {
   const [expandedId, setExpandedId] = React.useState<string | null>(null);
   const [tab, setTab] = React.useState<"inbox" | "stats" | "now">("inbox");
 
-  // Restore any previously-saved admin token on first mount.
+  // Purge any token saved by the pre-cookie dashboard, then probe the
+  // session cookie. When it's still valid we go straight to the inbox —
+  // no token is ever stored client-side, so there's nothing to restore.
   React.useEffect(() => {
     if (typeof window === "undefined") return;
-    const saved = window.localStorage.getItem(TOKEN_KEY);
-    if (saved) {
-      setToken(saved);
-      // Don't auto-authenticate — let the user click "Unlock" so we don't
-      // fire requests against the admin endpoint silently on every page load.
+    window.localStorage.removeItem(LEGACY_TOKEN_KEY);
+    if (!open) return;
+    void (async () => {
+      try {
+        const res = await fetch("/api/admin/session");
+        if (res.ok && ((await res.json()) as { authed?: boolean }).authed) {
+          await fetchMessages();
+        }
+      } catch {
+        // network errors surface on the next explicit unlock/refresh
+      }
+    })();
+  }, [open]);
+
+  const fetchMessages = React.useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      // Cookie-auth: the browser attaches the HttpOnly session cookie
+      // automatically; no Authorization header, no client-stored token.
+      const res = await fetch("/api/contact/messages?limit=100", {
+        headers: { "Content-Type": "application/json" },
+      });
+      if (res.status === 401) {
+        setAuthed(false);
+        setError("Session expired. Sign in again.");
+        return;
+      }
+      if (!res.ok) {
+        setError(`Server error (${res.status}).`);
+        return;
+      }
+      const data = await res.json();
+      setAuthed(true);
+      setMessages(data.messages ?? []);
+    } catch {
+      setError("Network error. Is the dev server running?");
+    } finally {
+      setLoading(false);
     }
   }, []);
 
-  const fetchMessages = React.useCallback(
-    async (tokenValue: string) => {
+  const onUnlock = (e: React.FormEvent) => {
+    e.preventDefault();
+    void (async () => {
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch("/api/contact/messages?limit=100", {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${tokenValue}`,
-          },
+        // Exchange the raw token for an HttpOnly session cookie. The token
+        // is sent once and then discarded — it never touches localStorage.
+        const res = await fetch("/api/admin/session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: token.trim() }),
         });
-        if (res.status === 401) {
-          setAuthed(false);
-          setError("Invalid token. Try again.");
-          return;
-        }
         if (!res.ok) {
-          setError(`Server error (${res.status}).`);
+          const data = (await res.json().catch(() => ({}))) as {
+            error?: string;
+          };
+          setError(data.error ?? "Invalid token. Try again.");
           return;
         }
-        const data = await res.json();
-        setAuthed(true);
-        window.localStorage.setItem(TOKEN_KEY, tokenValue);
-        setMessages(data.messages ?? []);
+        setToken("");
+        await fetchMessages();
       } catch {
         setError("Network error. Is the dev server running?");
       } finally {
         setLoading(false);
       }
-    },
-    []
-  );
-
-  // When the dashboard opens, if we already have a saved token, refresh.
-  React.useEffect(() => {
-    if (!open) return;
-    if (token) {
-      void fetchMessages(token);
-    }
-  }, [open, token, fetchMessages]);
-
-  const onUnlock = (e: React.FormEvent) => {
-    e.preventDefault();
-    void fetchMessages(token.trim());
+    })();
   };
 
   const toggleRead = async (m: StoredMessage) => {
@@ -1483,10 +1483,7 @@ export function AdminDashboard() {
     try {
       const res = await fetch("/api/contact/messages", {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: m.id, read: next }),
       });
       if (!res.ok) throw new Error("update failed");
@@ -1511,7 +1508,6 @@ export function AdminDashboard() {
     try {
       const res = await fetch(`/api/contact/messages/${m.id}`, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) throw new Error("delete failed");
       toast({ title: "Message deleted" });
@@ -1547,7 +1543,7 @@ export function AdminDashboard() {
             Admin inbox
           </DialogTitle>
           <DialogDescription className="font-mono text-[11px] text-muted-foreground/70">
-            Stored contact submissions · authenticated bearer endpoint
+            Stored contact submissions · HttpOnly-cookie session auth
           </DialogDescription>
         </DialogHeader>
 
@@ -1562,15 +1558,11 @@ export function AdminDashboard() {
                   Token-gated
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Enter the admin bearer token to list stored messages and
-                  analytics. The token is saved to your browser and sent only
-                  to{" "}
+                  Enter the admin token once — it is verified server-side and
+                  stored in an HttpOnly cookie that JavaScript (and any XSS)
+                  can never read. It is sent only to{" "}
                   <code className="font-mono text-[11px] text-brand">
-                    /api/contact/messages
-                  </code>{" "}
-                  and{" "}
-                  <code className="font-mono text-[11px] text-brand">
-                    /api/events
+                    /api/admin/session
                   </code>
                   .
                 </p>
@@ -1649,15 +1641,9 @@ export function AdminDashboard() {
             </div>
 
             {tab === "stats" ? (
-              <AnalyticsTab
-                token={token}
-                onRefresh={() => fetchMessages(token)}
-              />
+              <AnalyticsTab onRefresh={() => fetchMessages()} />
             ) : tab === "now" ? (
-              <NowTab
-                token={token}
-                onRefresh={() => fetchMessages(token)}
-              />
+              <NowTab onRefresh={() => fetchMessages()} />
             ) : (
               <>
                 {/* Summary + refresh */}
@@ -1674,7 +1660,7 @@ export function AdminDashboard() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => fetchMessages(token)}
+                    onClick={() => fetchMessages()}
                     disabled={loading}
                     className="h-8 rounded-full text-muted-foreground hover:text-brand"
                   >

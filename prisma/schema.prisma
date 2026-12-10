@@ -40,7 +40,9 @@ model Event {
   slug      String   @default("")
   /// Optional human-readable label (e.g. the project name or section name).
   label     String   @default("")
-  /// Best-effort IP for spam/abuse triage (hashed in practice for privacy).
+  /// Privacy-preserving abuse-triage key: truncated HMAC-SHA256 of the
+  /// client IP (16 hex chars). The raw IP is never persisted — it exists
+  /// only inside the in-memory rate limiter. See src/lib/ip-privacy.ts.
   ip       String   @default("")
   createdAt DateTime @default(now())
 

@@ -29,6 +29,7 @@ export type AnalyticsEventType =
   | "project_share"
   | "project_live_click"
   | "project_repo_click"
+  | "project_screenshot_click"
   | "palette_open"
   | "shortcuts_open"
   | "theme_toggle"
