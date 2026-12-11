@@ -6,7 +6,12 @@
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "build": "next build && (cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/ || true)",
     "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "postinstall": "prisma generate",
+    "db:push": "prisma db push --accept-data-loss",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:reset": "prisma migrate reset"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -71,7 +76,10 @@
     "vaul": "^1.1.2",
     "z-ai-web-dev-sdk": "^0.0.18",
     "zod": "^4.0.2",
-    "zustand": "^5.0.6"
+    "zustand": "^5.0.6",
+    "@prisma/client": "^6.11.1",
+    "prisma": "^6.11.1",
+    "next-auth": "^4.24.11"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
