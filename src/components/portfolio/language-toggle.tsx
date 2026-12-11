@@ -32,7 +32,7 @@ export function LanguageToggle() {
       role="group"
       aria-label={t.nav.langGroup}
       title={t.nav.langTitle}
-      className={`relative flex items-center rounded-full border border-border/70 bg-background/60 p-0.5 backdrop-blur ${
+      className={`relative flex items-center rounded-full border border-border/70 bg-background/80 p-0.5 ${
         pending ? "opacity-70" : ""
       }`}
     >

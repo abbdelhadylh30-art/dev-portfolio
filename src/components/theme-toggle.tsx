@@ -18,7 +18,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       aria-label="Toggle color theme"
-      className="h-9 w-9 rounded-full border border-border/60 bg-background/60 backdrop-blur transition-colors hover:bg-accent"
+      className="h-9 w-9 rounded-full border border-border/60 bg-background/80 transition-colors hover:bg-accent"
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
       {mounted ? (

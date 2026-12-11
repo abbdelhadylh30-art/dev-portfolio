@@ -25,7 +25,7 @@ const ICONS: Record<Highlight["icon"], React.ComponentType<{ className?: string 
 function HighlightCard({ h }: { h: Highlight }) {
   const Icon = ICONS[h.icon] ?? GitBranch;
   return (
-    <div className="highlight-card group mx-2 flex w-[320px] shrink-0 snap-start flex-col gap-1 rounded-2xl border border-border/60 bg-card/50 p-4 backdrop-blur-sm">
+    <div className="highlight-card group mx-2 flex w-[320px] shrink-0 snap-start flex-col gap-1 rounded-2xl border border-border/60 bg-card/85 p-4">
       <div className="flex items-center gap-2">
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand/15 text-brand transition-colors group-hover:bg-brand/25">
           <Icon className="h-4 w-4" />

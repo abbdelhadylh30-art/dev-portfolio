@@ -56,9 +56,8 @@ export function RoleRotator({
           {sub}
         </motion.span>
       </AnimatePresence>
-      {/* Perf: static cursor — a repeat:Infinity blink kept the compositor
-          active forever; the typewriter motion itself carries the life. */}
-      <span aria-hidden="true" className="ml-0.5 inline-block text-brand">
+      {/* Compositor-only opacity blink; the typewriter motion carries the life. */}
+      <span aria-hidden="true" className="caret-blink ml-0.5 inline-block text-brand">
         |
       </span>
     </span>

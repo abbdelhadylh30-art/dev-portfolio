@@ -34,7 +34,7 @@ export function Navbar({ mode }: { mode: PortfolioMode }) {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/75 backdrop-blur-xl" : "bg-transparent"
+        scrolled ? "bg-background/85" : "bg-transparent"
       }`}
     >
       {/* Animated gradient hairline — fades in with the scrolled state */}
@@ -149,7 +149,7 @@ export function Navbar({ mode }: { mode: PortfolioMode }) {
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.2 }}
-          className="md:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl overflow-hidden"
+          className="md:hidden border-t border-border/60 bg-background/95 overflow-hidden"
         >
           <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 flex flex-col gap-1">
             <button

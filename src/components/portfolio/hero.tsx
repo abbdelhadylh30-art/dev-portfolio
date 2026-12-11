@@ -93,7 +93,7 @@ export function Hero() {
           animate="show"
           className="flex justify-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground">
             <span className="relative flex h-2 w-2">
               <span className="status-pulse absolute inline-flex h-2 w-2 rounded-full bg-brand opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
@@ -113,7 +113,7 @@ export function Hero() {
           <div className="relative">
             {/* Gradient ring — static (perf; a rotating ring here kept the compositor active every frame) */}
             <div
-              className="absolute -inset-1.5 rounded-full opacity-60"
+              className="avatar-ring-spin absolute -inset-1.5 rounded-full opacity-60"
               style={{
                 background:
                   "conic-gradient(from 0deg, color-mix(in oklch, var(--brand) 60%, transparent), transparent 35%, transparent 65%, color-mix(in oklch, var(--brand) 50%, transparent))",
@@ -187,7 +187,7 @@ export function Hero() {
             asChild
             size="lg"
             variant="outline"
-            className="chip-pop h-12 px-6 rounded-full border-border/70 bg-background/40 backdrop-blur"
+            className="chip-pop h-12 px-6 rounded-full border-border/70 bg-background/70"
           >
             <a
               href={profile.whatsappUrl}
@@ -224,7 +224,7 @@ export function Hero() {
           initial="hidden"
           animate="show"
           onClick={() => useUIStore.getState().openPalette()}
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-border/50 bg-background/40 px-3 py-1.5 font-mono text-[11px] text-muted-foreground backdrop-blur transition-colors hover:border-brand/40 hover:text-brand"
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-border/50 bg-background/70 px-3 py-1.5 font-mono text-[11px] text-muted-foreground transition-colors hover:border-brand/40 hover:text-brand"
           aria-label="Open command palette"
         >
           <Command className="h-3 w-3" />

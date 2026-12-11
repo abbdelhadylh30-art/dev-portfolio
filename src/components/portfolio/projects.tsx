@@ -394,7 +394,7 @@ export function Projects() {
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="w-44 rounded-xl border-border/60 bg-card/95 backdrop-blur-xl"
+              className="w-44 rounded-xl border-border/60 bg-card/95"
             >
               <DropdownMenuLabel className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/70">
                 Sort by

@@ -68,7 +68,7 @@ function CommitCard({ commit, index }: { commit: RepoCommit; index: number }) {
           label: `${commit.slug}:${commit.sha.slice(0, 7)}`,
         })
       }
-      className="shipped-card group relative flex flex-col gap-2.5 rounded-2xl border border-border/60 bg-card/50 p-4 backdrop-blur-sm"
+      className="shipped-card group relative flex flex-col gap-2.5 rounded-2xl border border-border/60 bg-card/85 p-4"
       aria-label={`Open commit ${commit.sha.slice(0, 7)} on ${commit.repo} — ${commit.message}`}
     >
       <div className="flex items-center justify-between gap-2">
@@ -234,7 +234,7 @@ export function ShippedStrip() {
         />
 
         <div className="mt-8 flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-3 py-1.5 font-mono text-[11px] text-muted-foreground backdrop-blur">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/80 px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
             <span className="relative flex h-2 w-2">
               <span
                 className={`absolute inline-flex h-full w-full rounded-full bg-brand opacity-75 ${

@@ -49,7 +49,7 @@ export function ModeToggle({ mode, compact = false }: { mode: PortfolioMode; com
       role="group"
       aria-label={t.nav.viewGroup}
       title={t.nav.viewTitle}
-      className={`relative flex items-center rounded-full border border-border/70 bg-background/60 p-0.5 backdrop-blur ${
+      className={`relative flex items-center rounded-full border border-border/70 bg-background/80 p-0.5 ${
         pending ? "opacity-70" : ""
       }`}
     >

@@ -29,7 +29,7 @@ export function SectionRail({ mode: _mode }: { mode: PortfolioMode }) {
       aria-label={t.pager.pagesAria}
       className="pointer-events-none fixed right-7 top-1/2 z-40 hidden -translate-y-1/2 rtl:right-auto rtl:left-7 lg:block"
     >
-      <ul className="group/rail pointer-events-auto flex flex-col items-end gap-3 rounded-full border border-transparent py-3 pl-2 pr-2.5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 hover:border-border/50 hover:bg-background/60 hover:shadow-[0_8px_32px_-16px_rgba(0,0,0,0.55)] hover:backdrop-blur-md focus-within:border-border/50 focus-within:bg-background/60 focus-within:shadow-[0_8px_32px_-16px_rgba(0,0,0,0.55)] focus-within:backdrop-blur-md">
+      <ul className="group/rail pointer-events-auto flex flex-col items-end gap-3 rounded-full border border-transparent py-3 pl-2 pr-2.5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 hover:border-border/50 hover:bg-background/80 hover:shadow-[0_8px_32px_-16px_rgba(0,0,0,0.55)] hover: focus-within:border-border/50 focus-within:bg-background/80 focus-within:shadow-[0_8px_32px_-16px_rgba(0,0,0,0.55)] focus-within:">
         {localizedPages.map((p, i) => {
           const isActive = page.id === p.id;
           return (
@@ -37,7 +37,7 @@ export function SectionRail({ mode: _mode }: { mode: PortfolioMode }) {
               {/* Label — hidden at rest (ghost), slides in on hover of the
                   rail (active label) or of its own dot (any label) */}
               <span
-                className={`pointer-events-none mr-2 whitespace-nowrap rounded-md border border-border/60 bg-card/90 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-foreground/85 shadow-sm backdrop-blur transition-all duration-200 translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-hover/rail:translate-x-0 ${
+                className={`pointer-events-none mr-2 whitespace-nowrap rounded-md border border-border/60 bg-card/90 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-foreground/85 shadow-sm transition-all duration-200 translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-hover/rail:translate-x-0 ${
                   isActive ? "group-hover/rail:opacity-100" : ""
                 }`}
               >

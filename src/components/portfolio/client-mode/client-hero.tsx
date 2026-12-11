@@ -96,7 +96,7 @@ export function ClientHero() {
           <div>
             {/* Availability badge */}
             <motion.div variants={fadeUp} initial="hidden" animate="show" className="flex justify-center lg:justify-start">
-              <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
+              <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground">
                 <span className="relative flex h-2 w-2">
                   <span className="status-pulse absolute inline-flex h-2 w-2 rounded-full bg-brand opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
@@ -110,7 +110,7 @@ export function ClientHero() {
               <div className="relative float-y">
                 <div
                   aria-hidden
-                  className="absolute -inset-1.5 rounded-full opacity-60"
+                  className="avatar-ring-spin absolute -inset-1.5 rounded-full opacity-60"
                   style={{
                     background:
                       "conic-gradient(from 0deg, color-mix(in oklch, var(--brand) 60%, transparent), transparent 35%, transparent 65%, color-mix(in oklch, var(--brand-2) 50%, transparent))",
@@ -181,7 +181,7 @@ export function ClientHero() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="chip-pop h-12 rounded-full border-border/70 bg-background/40 px-6 text-base backdrop-blur"
+                className="chip-pop h-12 rounded-full border-border/70 bg-background/70 px-6 text-base"
               >
                 <a href="#results">
                   <BadgeCheck className="me-2 h-4 w-4 text-brand" />
@@ -214,7 +214,7 @@ export function ClientHero() {
                 return (
                   <span
                     key={label}
-                    className="chip-pop inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-card/60 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur"
+                    className="chip-pop inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-card/85 px-3 py-1.5 text-xs font-medium text-muted-foreground"
                   >
                     <Icon className="h-3.5 w-3.5 text-brand" />
                     {label}
@@ -276,15 +276,15 @@ export function ClientHero() {
             </div>
 
             {/* floating outcome chips — the hero's three promises, pinned to the proof */}
-            <span className="proof-chip float-a absolute -top-5 end-6 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-foreground backdrop-blur">
+            <span className="proof-chip float-a absolute -top-5 end-6 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-foreground">
               <Smartphone className="h-4 w-4 shrink-0 text-brand" />
               {t.hero.proofChips.speed}
             </span>
-            <span className="proof-chip float-b absolute -bottom-6 end-10 hidden items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-foreground backdrop-blur sm:inline-flex">
+            <span className="proof-chip float-b absolute -bottom-6 end-10 hidden items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-foreground sm:inline-flex">
               <Search className="h-4 w-4 shrink-0 text-brand" />
               {t.hero.proofChips.google}
             </span>
-            <span className="proof-chip float-c absolute bottom-16 -start-5 hidden items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-foreground backdrop-blur lg:inline-flex">
+            <span className="proof-chip float-c absolute bottom-16 -start-5 hidden items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-foreground lg:inline-flex">
               <Languages className="h-4 w-4 shrink-0 text-brand" />
               {t.hero.proofChips.bilingual}
             </span>

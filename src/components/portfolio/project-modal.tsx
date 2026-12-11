@@ -483,7 +483,7 @@ export function ProjectModal() {
       }}
     >
       <DialogContent
-        className="max-h-[88vh] overflow-y-auto scroll-area-thin sm:max-w-2xl rounded-2xl border-border/60 bg-card/95 backdrop-blur-xl p-6 sm:p-7"
+        className="max-h-[88vh] overflow-y-auto scroll-area-thin sm:max-w-2xl rounded-2xl border-border/60 bg-card/95 p-6 sm:p-7"
         aria-describedby={undefined}
       >
         {/* Brand hairline across the top of the card */}
@@ -517,7 +517,7 @@ export function ProjectModal() {
         {project && prevProject && nextProject && (
           <nav
             aria-label="Browse projects"
-            className="sticky bottom-0 -mx-6 sm:-mx-7 mt-7 flex items-center justify-between gap-3 border-t border-border/60 bg-card/95 px-6 py-3 backdrop-blur-xl sm:px-7 rounded-b-2xl"
+            className="sticky bottom-0 -mx-6 sm:-mx-7 mt-7 flex items-center justify-between gap-3 border-t border-border/60 bg-card/95 px-6 py-3 sm:px-7 rounded-b-2xl"
           >
             <button
               type="button"

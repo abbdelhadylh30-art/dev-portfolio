@@ -59,7 +59,7 @@ export function AboutLite() {
                 />
 
                 {/* availability badge — floating over the photo */}
-                <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
+                <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
                   <span className="relative flex h-1.5 w-1.5">
                     <span className="status-pulse absolute h-1.5 w-1.5 rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400" />

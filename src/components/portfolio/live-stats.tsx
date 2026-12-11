@@ -71,7 +71,7 @@ export function LiveStats() {
       transition={{ duration: 0.5, delay: 0.4 }}
       className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-2"
     >
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-3 py-1.5 font-mono text-[11px] text-muted-foreground backdrop-blur">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/80 px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
         <span className="relative flex h-2 w-2">
           <span
             className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${

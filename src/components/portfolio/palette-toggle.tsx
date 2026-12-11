@@ -27,7 +27,7 @@ export function PaletteToggle() {
       role="group"
       aria-label={t.nav.paletteGroup}
       title={t.nav.paletteTitle}
-      className="relative flex items-center gap-1 rounded-full border border-border/70 bg-background/60 px-2 py-1 backdrop-blur"
+      className="relative flex items-center gap-1 rounded-full border border-border/70 bg-background/80 px-2 py-1"
     >
       {PALETTES.map((p) => {
         const active = palette === p;

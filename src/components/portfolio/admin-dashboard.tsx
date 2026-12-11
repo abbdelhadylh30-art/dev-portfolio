@@ -1534,7 +1534,7 @@ export function AdminDashboard() {
       }}
     >
       <DialogContent
-        className="sm:max-w-2xl max-h-[88vh] overflow-y-auto scroll-area-thin rounded-2xl border-border/60 bg-card/95 backdrop-blur-xl p-6 sm:p-7"
+        className="sm:max-w-2xl max-h-[88vh] overflow-y-auto scroll-area-thin rounded-2xl border-border/60 bg-card/95 p-6 sm:p-7"
         aria-describedby={undefined}
       >
         <DialogHeader className="pb-1">

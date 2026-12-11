@@ -150,7 +150,7 @@ export function KeyboardShortcutsOverlay() {
       onOpenChange={(o) => (o ? setOpen() : close())}
     >
       <DialogContent
-        className="max-w-2xl rounded-2xl border-border/60 bg-card/95 backdrop-blur-xl p-6 sm:p-7"
+        className="max-w-2xl rounded-2xl border-border/60 bg-card/95 p-6 sm:p-7"
         aria-describedby={undefined}
       >
         <DialogTitle className="sr-only">Keyboard shortcuts</DialogTitle>
