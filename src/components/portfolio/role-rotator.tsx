@@ -56,14 +56,11 @@ export function RoleRotator({
           {sub}
         </motion.span>
       </AnimatePresence>
-      <motion.span
-        aria-hidden="true"
-        animate={{ opacity: [1, 0] }}
-        transition={{ duration: 0.7, repeat: Infinity, ease: "easeInOut" }}
-        className="ml-0.5 inline-block text-brand"
-      >
+      {/* Perf: static cursor — a repeat:Infinity blink kept the compositor
+          active forever; the typewriter motion itself carries the life. */}
+      <span aria-hidden="true" className="ml-0.5 inline-block text-brand">
         |
-      </motion.span>
+      </span>
     </span>
   );
 }

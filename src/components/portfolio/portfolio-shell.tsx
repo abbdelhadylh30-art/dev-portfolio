@@ -17,6 +17,7 @@ import { DeepLinkHandler } from "@/components/portfolio/deep-link-handler";
 import { ProjectModal } from "@/components/portfolio/project-modal";
 import { KeyboardShortcutsOverlay } from "@/components/portfolio/keyboard-shortcuts-overlay";
 import { AdminLinkHandler } from "@/components/portfolio/admin-link-handler";
+import { AmbientMotionPause } from "@/components/portfolio/ambient-motion";
 import dynamic from "next/dynamic";
 
 // The admin dashboard ships as an async chunk — guests never download or
@@ -115,6 +116,9 @@ export function PortfolioShell({
         <Navbar mode={mode} />
         <ModeSync />
         <WhatsAppFab />
+        {/* Pauses the marquee (the only kept infinite animation) while it is
+            offscreen — see ambient-motion.tsx for why. */}
+        <AmbientMotionPause />
 
         <main className="flex-1">
           <PageStage />

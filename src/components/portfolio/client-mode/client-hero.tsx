@@ -114,8 +114,7 @@ export function ClientHero() {
                   style={{
                     background:
                       "conic-gradient(from 0deg, color-mix(in oklch, var(--brand) 60%, transparent), transparent 35%, transparent 65%, color-mix(in oklch, var(--brand-2) 50%, transparent))",
-                    animation: "spin 14s linear infinite",
-                    maskImage: "radial-gradient(circle, transparent 62%, black 63%, black 100%)",
+                        maskImage: "radial-gradient(circle, transparent 62%, black 63%, black 100%)",
                     WebkitMaskImage: "radial-gradient(circle, transparent 62%, black 63%, black 100%)",
                   }}
                 />

@@ -41,7 +41,8 @@ export function RepoStatBadges({
     <span className="inline-flex items-center gap-2.5">
       <span className="inline-flex items-center gap-1 font-mono text-[10px] text-muted-foreground/80">
         <span className="relative flex h-1.5 w-1.5">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
+          {/* static ring — animate-ping here ran forever and kept the compositor active */}
+          <span className="absolute inline-flex h-full w-full scale-[1.9] rounded-full border border-brand opacity-50" />
           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand" />
         </span>
         live

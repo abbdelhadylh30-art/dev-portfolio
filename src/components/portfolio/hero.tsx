@@ -111,13 +111,12 @@ export function Hero() {
           className="mt-6 flex justify-center"
         >
           <div className="relative">
-            {/* Rotating gradient ring */}
+            {/* Gradient ring — static (perf; a rotating ring here kept the compositor active every frame) */}
             <div
               className="absolute -inset-1.5 rounded-full opacity-60"
               style={{
                 background:
                   "conic-gradient(from 0deg, color-mix(in oklch, var(--brand) 60%, transparent), transparent 35%, transparent 65%, color-mix(in oklch, var(--brand) 50%, transparent))",
-                animation: "spin 14s linear infinite",
                 maskImage:
                   "radial-gradient(circle, transparent 56%, black 57%, black 100%)",
                 WebkitMaskImage:
