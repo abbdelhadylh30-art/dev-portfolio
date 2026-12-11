@@ -17,7 +17,14 @@ import { DeepLinkHandler } from "@/components/portfolio/deep-link-handler";
 import { ProjectModal } from "@/components/portfolio/project-modal";
 import { KeyboardShortcutsOverlay } from "@/components/portfolio/keyboard-shortcuts-overlay";
 import { AdminLinkHandler } from "@/components/portfolio/admin-link-handler";
-import { AdminDashboard } from "@/components/portfolio/admin-dashboard";
+import dynamic from "next/dynamic";
+
+// The admin dashboard ships as an async chunk — guests never download or
+// parse it; it loads only when the admin session actually opens it.
+const AdminDashboard = dynamic(
+  () => import("@/components/portfolio/admin-dashboard").then((m) => m.AdminDashboard),
+  { ssr: false }
+);
 import { ClientFooter } from "@/components/portfolio/client-mode/client-footer";
 import { PrefsProvider } from "@/lib/i18n/language";
 

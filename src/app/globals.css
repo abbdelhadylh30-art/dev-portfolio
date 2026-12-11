@@ -323,7 +323,6 @@ html:has(body[data-view="client"])::-webkit-scrollbar-thumb:active {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     background-size: 200% auto;
-    animation: shimmer 6s linear infinite;
   }
   @keyframes shimmer {
     to {
@@ -344,7 +343,6 @@ html:has(body[data-view="client"])::-webkit-scrollbar-thumb:active {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     background-size: 220% auto;
-    animation: name-sweep 9s linear infinite;
   }
   @keyframes name-sweep {
     to {
@@ -508,20 +506,29 @@ html:has(body[data-view="client"])::-webkit-scrollbar-thumb:active {
 
   /* --- New utilities (Task ID 7) --- */
 
-  /* Animated mesh background — slow-moving radial gradients in brand tint.
-     Sits behind the hero, pointer-events-none. */
+  /* Animated mesh background — slow drift via compositor-only `transform`
+     on an oversized layer (no background-position repaints). */
   .mesh-bg {
+    overflow: hidden;
+  }
+  .mesh-bg::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    pointer-events: none;
+    will-change: transform;
     background:
       radial-gradient(circle at 20% 30%, color-mix(in oklch, var(--brand) 12%, transparent), transparent 35%),
       radial-gradient(circle at 80% 20%, color-mix(in oklch, var(--brand) 8%, transparent), transparent 40%),
       radial-gradient(circle at 60% 80%, color-mix(in oklch, var(--brand) 10%, transparent), transparent 45%),
       radial-gradient(circle at 30% 70%, color-mix(in oklch, var(--brand) 6%, transparent), transparent 35%);
     background-size: 200% 200%, 200% 200%, 220% 220%, 180% 180%;
-    animation: mesh-shift 22s ease-in-out infinite;
+    background-position: 0% 0%, 100% 0%, 50% 100%, 0% 50%;
+    animation: mesh-drift 22s ease-in-out infinite;
   }
-  @keyframes mesh-shift {
-    0%, 100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 50%; }
-    50% { background-position: 100% 100%, 0% 100%, 0% 0%, 100% 50%; }
+  @keyframes mesh-drift {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50%      { transform: translate3d(-3%, 2%, 0); }
   }
 
   /* Numbered section counter chip — "01 / 06" */
@@ -1325,26 +1332,51 @@ html:has(body[data-view="client"])::-webkit-scrollbar-thumb:active {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradient-sweep 7s linear infinite;
 }
 @keyframes gradient-sweep {
   to { background-position: 250% center; }
 }
 
-/* --- Aurora background — richer 4-gradient mesh across all three hues --- */
+/* --- Aurora background — richer 4-gradient mesh across all three hues.
+     The drift animates `transform` on two oversized compositor layers
+     instead of `background-position`, which re-rasterizes the whole
+     viewport every frame (sustained CPU burn). Same hues and coverage. --- */
 .aurora-bg {
+  overflow: hidden;
+}
+.aurora-bg::before,
+.aurora-bg::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  will-change: transform;
+}
+.aurora-bg::before {
   background:
     radial-gradient(ellipse 60% 45% at 12% 18%, color-mix(in oklch, var(--brand) 16%, transparent), transparent 60%),
-    radial-gradient(ellipse 50% 42% at 88% 12%, color-mix(in oklch, var(--brand-2) 13%, transparent), transparent 58%),
+    radial-gradient(ellipse 50% 42% at 88% 12%, color-mix(in oklch, var(--brand-2) 13%, transparent), transparent 58%);
+  background-size: 220% 220%, 200% 200%;
+  background-position: 0% 0%, 100% 10%;
+  animation: aurora-drift-a 26s ease-in-out infinite;
+}
+.aurora-bg::after {
+  background:
     radial-gradient(ellipse 55% 45% at 78% 88%, color-mix(in oklch, var(--brand-3) 11%, transparent), transparent 62%),
     radial-gradient(ellipse 45% 40% at 20% 82%, color-mix(in oklch, var(--brand) 9%, transparent), transparent 55%);
-  background-size: 220% 220%, 200% 200%, 240% 240%, 180% 180%;
-  animation: aurora-shift 26s ease-in-out infinite;
+  background-size: 240% 240%, 180% 180%;
+  background-position: 60% 100%, 10% 60%;
+  animation: aurora-drift-b 26s ease-in-out infinite;
 }
-@keyframes aurora-shift {
-  0%, 100% { background-position: 0% 0%, 100% 10%, 60% 100%, 10% 60%; }
-  33%      { background-position: 60% 40%, 40% 0%, 100% 60%, 50% 100%; }
-  66%      { background-position: 100% 60%, 0% 60%, 20% 20%, 90% 20%; }
+@keyframes aurora-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  33%      { transform: translate3d(4%, 2%, 0); }
+  66%      { transform: translate3d(-3%, -2%, 0); }
+}
+@keyframes aurora-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  33%      { transform: translate3d(-4%, -2%, 0); }
+  66%      { transform: translate3d(3%, 2%, 0); }
 }
 
 /* --- Looping shine sweep for primary CTAs --- */
