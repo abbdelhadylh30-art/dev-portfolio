@@ -186,8 +186,6 @@ const en = {
         headline: "From invisible to #1 on Google",
         story:
           "A marketing professional in Cairo had no web presence at all. We built him a portfolio that matches the quality of his own brand audits — dark, editorial, mobile-perfect.",
-        url: "https://zawedha.vercel.app",
-        urlLabel: "See the live site",
         metrics: [
           { value: "#1", label: "on Google for his name" },
           { value: "1 wk", label: "from launch to ranking" },
@@ -222,26 +220,13 @@ const en = {
     ] as ClientResult[],
 
     /**
-     * Live builds — clickable proof, led by a REAL client site. Mohamed
-     * Medhat's portfolio (zawedha.vercel.app) is delivered client work;
-     * Layan and Lumière are spec sites on the demos subdomain (fictional
-     * brands, real booking flows) matching the exact niches the business
-     * view sells to. Honest by design: every card carries a tag saying
-     * which is which ("Real client site" vs "Concept build").
+     * Live concept builds — fictional brands with real booking flows, clearly labelled as concept work.
      */
     demoStrip: {
       kicker: "Live builds",
       title: { pre: "Don't take my word — ", grad: "click a working site", post: "." },
-      sub: "One real client build and two spec sites, all live right now: real flows, real bilingual layouts, zero filler copy. The concept brands are fictional — the engineering isn't. Try one.",
+      sub: "Two concept builds with real booking flows and bilingual layouts. The brands are fictional; the engineering is real. Explore either one.",
       items: [
-        {
-          name: "Mohamed Medhat",
-          tag: "Real client site",
-          niche: "Performance marketer · Cairo",
-          blurb: "Dark editorial portfolio that took him from no web presence to #1 on Google for his own name.",
-          url: "https://zawedha.vercel.app",
-          image: "/screenshots/mohamed-medhat.webp",
-        },
         {
           name: "Layan Interiors",
           tag: "Concept build",

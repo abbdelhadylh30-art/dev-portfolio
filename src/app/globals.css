@@ -2297,3 +2297,114 @@ html[dir="rtl"] body[data-view="client"] .rtl-orb-safe {
     opacity: 0.5;
   }
 }
+
+
+/* =====================================================================
+   EDITORIAL SYSTEM — December 2026
+   A quieter, more consistent visual language: restrained surfaces,
+   clearer focus states, responsive media, and purposeful motion.
+   ===================================================================== */
+
+:root {
+  --radius: 1rem;
+}
+
+.hero-editorial {
+  isolation: isolate;
+}
+
+.hero-editorial-glow {
+  background: radial-gradient(circle, color-mix(in oklch, var(--brand) 18%, transparent), transparent 68%);
+  opacity: 0.7;
+}
+
+.profile-panel {
+  background:
+    linear-gradient(145deg, color-mix(in oklch, var(--card) 96%, var(--brand) 4%), var(--card));
+  box-shadow:
+    0 28px 80px -44px color-mix(in oklch, var(--foreground) 28%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--foreground) 5%, transparent);
+}
+
+header:has(nav) {
+  -webkit-backdrop-filter: saturate(145%) blur(18px);
+  backdrop-filter: saturate(145%) blur(18px);
+}
+
+.card-hover {
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 28px -24px color-mix(in oklch, var(--foreground) 30%, transparent);
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px -34px color-mix(in oklch, var(--brand) 40%, transparent);
+}
+
+.client-card {
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 28px -24px color-mix(in oklch, var(--foreground) 22%, transparent);
+}
+
+:where(button, a, input, textarea, select) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a):focus-visible {
+  outline: 2px solid color-mix(in oklch, var(--brand) 80%, white);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  .hero-editorial {
+    padding-top: 6.5rem;
+  }
+
+  .hero-editorial .profile-panel {
+    border-radius: 1.5rem;
+  }
+
+  .client-card,
+  .card-hover {
+    border-radius: 1rem;
+  }
+
+  .sort-chip {
+    min-height: 2.75rem;
+  }
+}
+
+/* The business hero keeps its proof collage, but the background
+   ambience is deliberately quieter so the offer remains the focus. */
+[data-view="client"] .aurora-bg {
+  opacity: 0.22 !important;
+  animation-duration: 48s !important;
+}
+
+[data-view="client"] .sunrise-ray {
+  animation: none !important;
+  opacity: 0.12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card-hover:hover {
+    transform: none;
+  }
+}
