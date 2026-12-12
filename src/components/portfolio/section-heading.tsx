@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { SectionDivider } from "@/components/portfolio/reveal";
 
 export function SectionHeading({
@@ -9,7 +9,6 @@ export function SectionHeading({
   title,
   description,
   align = "left",
-  /** Optional numbered counter (e.g. "01 / 06") rendered before the eyebrow. */
   counter,
 }: {
   eyebrow: string;
@@ -19,52 +18,41 @@ export function SectionHeading({
   counter?: { current: string; total: string };
 }) {
   const isCenter = align === "center";
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className={`flex flex-col gap-3 ${
-        isCenter ? "items-center text-center" : "items-start text-start"
-      }`}
+      viewport={{ once: true, margin: "-72px" }}
+      transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+      className={isCenter ? "mx-auto flex max-w-3xl flex-col items-center gap-4 text-center" : "flex flex-col gap-5"}
     >
-      <div
-        className={`flex w-full items-center gap-3 ${
-          isCenter ? "justify-center" : "justify-between"
-        }`}
-      >
-        <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em]">
-          <motion.span
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            /* Draws from the reading side in both directions. */
-            className="h-px w-6 bg-gradient-to-r from-brand to-brand-2 origin-left rtl:origin-right"
-          />
-          <span className="brand-gradient-text font-semibold">{eyebrow}</span>
+      <div className={`flex w-full items-center gap-3 ${isCenter ? "justify-center" : "justify-between"}`}>
+        <span className="inline-flex items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-muted-foreground sm:text-xs">
+          <span aria-hidden className="h-px w-8 bg-gradient-to-r from-brand to-brand-2" />
+          <span className="brand-gradient-text">{eyebrow}</span>
         </span>
         {counter && (
-          <span className="section-counter" aria-hidden>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest text-muted-foreground/65 sm:text-xs" aria-label={`Section ${counter.current} of ${counter.total}`}>
             <span className="text-brand">{counter.current}</span>
-            <span className="text-muted-foreground/70">/ {counter.total}</span>
+            <span aria-hidden>/</span>
+            <span>{counter.total}</span>
           </span>
         )}
       </div>
-      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-balance">
-        {title}
-      </h2>
-      {description && (
-        <p
-          className={`max-w-2xl text-muted-foreground text-pretty ${
-            isCenter ? "mx-auto" : ""
-          }`}
-        >
-          {description}
-        </p>
-      )}
-      <SectionDivider className={`mt-2 ${isCenter ? "max-w-xs" : "max-w-md"}`} />
+
+      <div className={isCenter ? "flex flex-col items-center gap-4" : "grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] lg:items-end lg:gap-12"}>
+        <h2 className={`max-w-4xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-4xl lg:text-5xl ${isCenter ? "mx-auto" : ""}`}>
+          {title}
+        </h2>
+        {description && (
+          <p className={`max-w-xl text-pretty text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8 ${isCenter ? "mx-auto" : "lg:pb-1"}`}>
+            {description}
+          </p>
+        )}
+      </div>
+
+      <SectionDivider className={`mt-1 ${isCenter ? "max-w-xs" : "w-full max-w-5xl"}`} />
     </motion.div>
   );
 }
