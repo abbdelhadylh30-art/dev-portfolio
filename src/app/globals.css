@@ -2326,10 +2326,7 @@ html[dir="rtl"] body[data-view="client"] .rtl-orb-safe {
     inset 0 1px 0 color-mix(in oklch, var(--foreground) 5%, transparent);
 }
 
-header:has(nav) {
-  -webkit-backdrop-filter: saturate(145%) blur(18px);
-  backdrop-filter: saturate(145%) blur(18px);
-}
+/* A/B test: header backdrop-filter removed */
 
 .card-hover {
   border-radius: 1.25rem;

@@ -37,7 +37,7 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div className="min-w-0">
           <motion.div variants={reveal} custom={0} initial="hidden" animate="show">
-            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border/70 bg-card/70 px-3.5 py-2 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur">
+            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border/70 bg-card/70 px-3.5 py-2 text-xs font-medium text-muted-foreground shadow-sm">
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-40" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
@@ -138,7 +138,7 @@ export function Hero() {
           className="relative mx-auto w-full max-w-sm lg:max-w-md"
           aria-label="Profile snapshot"
         >
-          <div className="profile-panel relative overflow-hidden rounded-[2rem] border border-border/70 bg-card/75 p-5 shadow-2xl shadow-black/10 backdrop-blur sm:p-7">
+          <div className="profile-panel relative overflow-hidden rounded-[2rem] border border-border/70 bg-card/75 p-5 shadow-2xl shadow-black/10 sm:p-7">
             <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand/20 via-brand to-brand/20" />
             <div className="flex items-center justify-between gap-3">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Profile / 001</span>
