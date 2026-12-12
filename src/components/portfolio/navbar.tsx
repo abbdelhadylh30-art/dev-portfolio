@@ -132,9 +132,10 @@ export function Navbar({ mode }: { mode: PortfolioMode }) {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden h-9 w-9"
+            className="md:hidden h-11 w-11 rounded-xl"
             aria-label={t.nav.menu}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -149,16 +150,17 @@ export function Navbar({ mode }: { mode: PortfolioMode }) {
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.2 }}
+          id="mobile-navigation"
           className="md:hidden border-t border-border/60 bg-background/95 overflow-hidden"
         >
-          <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 flex flex-col gap-1">
+          <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 flex flex-col gap-1.5">
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 navigate("home");
               }}
-              className={`rounded-md px-3 py-2.5 text-start text-sm font-medium transition-colors ${
+              className={`rounded-xl px-3 py-3 text-start text-sm font-medium transition-colors ${
                 page.id === "home"
                   ? "bg-accent text-foreground"
                   : "text-muted-foreground hover:bg-accent hover:text-foreground"

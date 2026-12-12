@@ -162,7 +162,7 @@ export function Results() {
             {t.results.demoStrip.sub}
           </p>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid max-w-4xl gap-5 md:grid-cols-2">
             {t.results.demoStrip.items.map((d, idx) => (
               <motion.a
                 key={d.name}

@@ -127,7 +127,7 @@ function ProjectCard({
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96, y: -10 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className={`group relative flex flex-col rounded-2xl border bg-card/50 p-6 card-hover ${
+      className={`group relative flex flex-col rounded-2xl border bg-card/50 p-5 card-hover sm:p-6 ${
         project.featured
           ? "border-brand/40 shadow-lg shadow-brand/5"
           : "border-border/60"
@@ -343,11 +343,11 @@ export function Projects() {
           counter={{ current: "02", total: "08" }}
           title={
             <>
-              {projects.length} repositories,{" "}
-              <span className="text-brand">synced</span> from GitHub.
+              A selection of work,{" "}
+              <span className="text-brand">built to ship.</span>
             </>
           }
-          description="Every project below is pulled from my live GitHub profile. Filter by category or sort to taste, then jump to the live demo or the source."
+          description="A curated mix of products, client websites, and technical experiments. Explore the live builds, inspect the source, or open a project for the details."
         />
 
         {/* Filter tabs + sort dropdown */}
@@ -417,7 +417,7 @@ export function Projects() {
         {/* Grid */}
         <motion.div
           layout
-          className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {visible.map((p) => (
