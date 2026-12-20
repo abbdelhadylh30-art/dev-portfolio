@@ -4,10 +4,20 @@ import { motion } from "framer-motion";
 import { MessageCircle, Phone, Mail, BadgeCheck, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/lib/portfolio-data";
-import { ContactForm } from "@/components/portfolio/contact-form";
+import dynamic from "next/dynamic";
 import { usePrefs, GradTitle } from "@/lib/i18n/language";
 import { SectionHeading } from "@/components/portfolio/section-heading";
 import { trackEvent } from "@/lib/analytics";
+
+/* The form (react-hook-form + zod) is heavy and sits below the fold —
+   load it on demand so it stays out of the shared first-paint bundle. */
+const ContactForm = dynamic(
+  () =>
+    import("@/components/portfolio/contact-form").then((m) => ({
+      default: m.ContactForm,
+    })),
+  { loading: () => <div aria-hidden className="min-h-[28rem]" /> }
+);
 
 /**
  * Business-view contact — simple: WhatsApp first (that's how owners actually

@@ -23,11 +23,11 @@ const geistMono = Geist_Mono({
  * legible at UI sizes, and pairs cleanly with Geist. next/font
  * downloads + self-hosts the woff2 (arabic + latin subsets with
  * unicode-range) at build time, so nothing is fetched from Google
- * at runtime. */
+ * at runtime. Cairo is a variable font: omitting `weight` ships ONE
+ * variable woff2 per subset instead of five static instances. */
 const cairo = Cairo({
   variable: "--font-arabic",
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
 });
 
 /**
