@@ -2405,3 +2405,24 @@ img {
     transform: none;
   }
 }
+
+
+/* Accordion content: explicit height animation instead of depending on
+   unconfigured utility keyframes. Keep this short so FAQ clicks feel immediate. */
+@keyframes portfolio-accordion-open {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes portfolio-accordion-close {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+.accordion-content-motion[data-state="open"] {
+  animation: portfolio-accordion-open 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.accordion-content-motion[data-state="closed"] {
+  animation: portfolio-accordion-close 150ms ease-in both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .accordion-content-motion { animation: none !important; }
+}
