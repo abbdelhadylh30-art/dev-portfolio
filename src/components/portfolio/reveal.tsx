@@ -7,15 +7,23 @@ import { ReactNode } from "react";
  * ── Signature motion constants ────────────────────────────────────────
  * One easing + one duration own every first-paint and scroll reveal on
  * the site, so Business and Developer views share the same physical
- * "weight" when things appear. The long tail of cubic-bezier(.16,1,.3,1)
- * gives entrances an expo-like settle; blur + micro-scale add depth so
- * panels arrive from slightly "behind" the page instead of sliding up
- * flat.
+ * "weight" when things appear.
+ *
+ * The easing is the site-wide standard cubic-bezier(.22,1,.36,1) — the
+ * same curve every hover/flip/section transition already uses (24 call
+ * sites). It used to be .16,1,.3,1 here, which read as a subtly
+ * different "weight" from the rest of the page.
+ *
+ * Perf: entrances animate transform + opacity ONLY. The old blur pass
+ * (filter: blur(5px) → 0) forced a Gaussian re-rasterization of every
+ * revealed element on each frame — expensive paint work on mobile GPUs
+ * and a major cause of the "sluggish" feel. The micro-scale keeps the
+ * depth so panels still arrive from slightly "behind" the page.
  */
-export const ENTRY_EASE = [0.16, 1, 0.3, 1] as const;
+export const ENTRY_EASE = [0.22, 1, 0.36, 1] as const;
 export const ENTRY_DURATION = 0.78;
 
-/** Reduced-motion twin: same choreography, near-instant and blur-free. */
+/** Reduced-motion twin: same choreography, near-instant. */
 export const ENTRY_DURATION_SAFE = 0.24;
 
 /**
@@ -23,12 +31,11 @@ export const ENTRY_DURATION_SAFE = 0.24;
  * same easing + stagger cadence (one source of truth for the page).
  */
 export const revealVariants: Variants = {
-  hidden: { opacity: 0, y: 27, scale: 0.987, filter: "blur(5px)" },
+  hidden: { opacity: 0, y: 27, scale: 0.987 },
   show: {
     opacity: 1,
     y: 0,
     scale: 1,
-    filter: "blur(0px)",
     transition: { duration: ENTRY_DURATION, ease: ENTRY_EASE },
   },
 };
@@ -60,9 +67,9 @@ type RevealProps = {
 
 /**
  * Single-element scroll-reveal with the signature settle: fade-up +
- * micro-scale + defocus. Wraps any block; defaults to `once: true` so
- * it doesn't re-trigger on scroll-up. Falls back to a plain crossfade
- * when the visitor prefers reduced motion.
+ * micro-scale. Wraps any block; defaults to `once: true` so it doesn't
+ * re-trigger on scroll-up. Falls back to a plain crossfade when the
+ * visitor prefers reduced motion.
  */
 export function Reveal({
   children,
@@ -79,12 +86,12 @@ export function Reveal({
       initial={
         reduce
           ? { opacity: 0 }
-          : { opacity: 0, y, scale: 0.985, filter: "blur(4px)" }
+          : { opacity: 0, y, scale: 0.985 }
       }
       whileInView={
         reduce
           ? { opacity: 1 }
-          : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
+          : { opacity: 1, y: 0, scale: 1 }
       }
       viewport={{ once, margin: "-80px" }}
       transition={{
