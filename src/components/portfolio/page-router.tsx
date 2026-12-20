@@ -4,7 +4,9 @@ import * as React from "react";
 import {
   AnimatePresence,
   motion,
+  useReducedMotion,
 } from "framer-motion";
+import { useLenis } from "lenis/react";
 import {
   Home,
   Globe,
@@ -36,8 +38,11 @@ import { trackEvent } from "@/lib/analytics";
  * micro-route (`#/services`, `#/work`, `#/` for home) inside the single
  * `/` Next.js route.
  *
- * Page swaps are instant: the content crossfades quickly (~300ms) and the
- * viewport hops to the top, so navigation feels immediate — no theatrics.
+ * Page swaps flip like a deck: the outgoing page slides off toward the
+ * direction of travel while the incoming page slides in from it (~0.3s,
+ * transform + opacity only). Backward navigations mirror, RTL mirrors
+ * again, and reduced-motion visitors get a plain crossfade. The viewport
+ * hops to the top instantly — navigation feels immediate, not theatrical.
  *
  * Legacy in-page anchors (`#services`) are redirected to their page so
  * old links keep working.
@@ -81,6 +86,23 @@ export function PageRouterProvider({
 }) {
   const pages = React.useMemo(() => pagesForMode(mode), [mode]);
 
+  /* Lenis owns the page scroll when SmoothScroll is mounted. Programmatic
+     hops must ride the same instance or the glide fights the jump. */
+  const lenis = useLenis();
+
+  /** Top-of-page scroll that follows Lenis when active. "instant" bypasses
+      the glide (page flips hop, they don't fly); "smooth" rides the lerp. */
+  const scrollToTop = React.useCallback(
+    (behavior: "instant" | "smooth") => {
+      if (lenis) {
+        lenis.scrollTo(0, { immediate: behavior === "instant" });
+      } else {
+        window.scrollTo({ top: 0, behavior });
+      }
+    },
+    [lenis]
+  );
+
   const [state, setState] = React.useState<{
     id: string;
     direction: 1 | -1;
@@ -117,7 +139,7 @@ export function PageRouterProvider({
       if (!target) return;
       if (target.id === current.id) {
         // Same page → treat as "back to top" (smooth).
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        scrollToTop("smooth");
         return;
       }
       const from = pages.findIndex((p) => p.id === current.id);
@@ -136,11 +158,11 @@ export function PageRouterProvider({
       trackEvent("page_nav", { slug: target.id, label: target.label });
 
       // Hop straight to the top of the incoming page and hand it focus.
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      scrollToTop("instant");
       const stage = document.getElementById("page-stage");
       stage?.focus({ preventScroll: true });
     },
-    [pages]
+    [pages, scrollToTop]
   );
 
   /* Initial hash sync (deep links) + browser back/forward. */
@@ -245,30 +267,67 @@ export function PageLink({
 }
 
 /* ------------------------------------------------------------------ */
-/* PageStage — mounts the active page with a quick crossfade           */
+/* PageStage — mounts the active page with a directional flip           */
 /* ------------------------------------------------------------------ */
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
+/**
+ * Direction-aware flip variants. The slide amount arrives via `custom`
+ * (propagated to exiting children by AnimatePresence) so the OUTGOING
+ * page always slides off in the direction of the NEW navigation — not
+ * the stale direction captured at its own mount.
+ *
+ *   forward (dir=1): enter from +x, exit toward −x  (a page turned)
+ *   backward (dir=-1): mirrored
+ *   RTL: mirrored again via the sign passed in
+ *   reduced motion: dir=0 → pure crossfade
+ */
+const stageVariants = {
+  enter: (dir: number) => ({
+    opacity: 0,
+    x: dir * 36,
+    transition: { duration: 0.3, ease: EASE_OUT },
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.3, ease: EASE_OUT },
+  },
+  exit: (dir: number) => ({
+    opacity: 0,
+    x: dir * -26,
+    transition: { duration: 0.13, ease: "easeIn" as const },
+  }),
+};
+
 export function PageStage() {
-  const { page, elements, mode } = usePageRouter();
+  const { page, elements, mode, direction } = usePageRouter();
+  const { isRtl } = usePrefs();
+  const reduce = useReducedMotion();
+
   /* Keyed by mode AND page so a Business ⇄ Developer flip or a page
-     navigation remounts the stage and the incoming tree fades in. */
+     navigation remounts the stage and the incoming tree flips in. */
   const stageKey = `${mode}:${page.id}`;
+
+  /* RTL mirrors the reading flow: a "next" flip enters from the left. */
+  const slide = reduce ? 0 : direction * (isRtl ? -1 : 1);
 
   return (
     <div
       id="page-stage"
       tabIndex={-1}
-      className="relative focus:outline-none"
+      className="relative overflow-x-clip focus:outline-none"
       aria-live="polite"
     >
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="wait" initial={false} custom={slide}>
         <motion.div
           key={stageKey}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0, transition: { duration: 0.28, ease: EASE_OUT } }}
-          exit={{ opacity: 0, transition: { duration: 0.12, ease: "easeIn" } }}
+          custom={slide}
+          variants={stageVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
         >
           {elements[page.id] ?? null}
           {page.id === "home" && <PageIndexGrid />}
