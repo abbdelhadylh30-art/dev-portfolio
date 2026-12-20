@@ -26,17 +26,21 @@ import { entrySequenceDone } from "@/components/portfolio/entry-curtain";
  * Signature hero entry (Sun view) — same 0.78s settle as the Developer
  * hero, delayed once per load so the Business hero rises out of the
  * EntryCurtain's sunrise lift. Reduced motion collapses to a crossfade.
+ *
+ * Perf: entrance animates ONLY transform + opacity (compositor-driven).
+ * The old blur pass re-rasterized the whole hero through a Gaussian
+ * filter on every frame for ~1.5s — the single biggest cause of the
+ * sluggish first paint on mobile. Depth is preserved with the micro-scale.
  */
 function useHeroEntry() {
   const reduce = useReducedMotion();
   const base = reduce ? 0 : entrySequenceDone ? 0 : 0.5;
   return {
-    hidden: { opacity: 0, y: 27, scale: 0.987, filter: "blur(5px)" },
+    hidden: { opacity: 0, y: 27, scale: 0.987 },
     show: (i: number = 0) => ({
       opacity: 1,
       y: 0,
       scale: 1,
-      filter: "blur(0px)",
       transition: {
         duration: reduce ? 0.24 : 0.78,
         delay: base + i * (reduce ? 0.03 : 0.09),
