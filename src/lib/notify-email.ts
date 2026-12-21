@@ -91,7 +91,7 @@ export async function notifyContactEmail(
           `Message:`,
           p.body,
           ``,
-          `— Sent from www.abdelhadygabriel.me`,
+          `— Sent from abdelhadygabriel.me`,
         ].join("\n"),
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),

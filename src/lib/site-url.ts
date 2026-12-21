@@ -12,7 +12,11 @@
  * www links don't pay an extra redirect round-trip.
  *
  * Precedence:
- *  1. NEXT_PUBLIC_SITE_URL env var (override for local dev / previews)
+ *  1. NEXT_PUBLIC_SITE_URL env var (override for local dev / previews),
+ *     normalized: the production project still carries the stale value
+ *     https://www.abdelhadygabriel.me, which is rewritten to the apex
+ *     below so every emitter stays canonical regardless of the env var
+ *     (the env var can be retired from the Vercel dashboard later)
  *  2. https://abdelhadygabriel.me (production default)
  *
  * The middleware (src/middleware.ts) 308-redirects the two non-canonical
@@ -20,4 +24,5 @@
  * apex, keeping code and platform config in agreement.
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdelhadygabriel.me")
-  .replace(/\/+$/, "");
+  .replace(/\/+$/, "")
+  .replace(/^https:\/\/www\.abdelhadygabriel\.me$/, "https://abdelhadygabriel.me");

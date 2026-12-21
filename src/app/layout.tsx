@@ -39,7 +39,7 @@ const cairo = Cairo({
  */
 const PREF_EARLY_SCRIPT = `(function(){try{var d=document.documentElement,l=localStorage.getItem("pref-lang"),p=localStorage.getItem("pref-palette");if(l==="ar"){d.lang="ar";d.dir="rtl"}if(p==="royal"||p==="midnight"){d.dataset.palette=p}}catch(e){}})();`;
 
-/** Google Tag Manager container for www.abdelhadygabriel.me. Public by
+/** Google Tag Manager container for abdelhadygabriel.me. Public by
  *  design — the ID ships in every page's source anyway. Override with
  *  NEXT_PUBLIC_GTM_ID to point at a different container (e.g. a scratch
  *  one for experiments) without a code change. */
@@ -125,7 +125,7 @@ export const metadata: Metadata = {
       "Fast, bilingual websites and web apps for businesses in Egypt and the Gulf — built with Next.js 16, TypeScript and Prisma.",
     images: ["/api/og"],
   },
-  /** Canonical host: www.abdelhadygabriel.me — see src/lib/site-url.ts.
+  /** Canonical host: abdelhadygabriel.me (apex) — see src/lib/site-url.ts.
    *  metadataBase resolves every relative URL in metadata (canonical,
    *  og:url, og:image, feed link) against the indexed domain. */
   metadataBase: new URL(SITE_URL),
