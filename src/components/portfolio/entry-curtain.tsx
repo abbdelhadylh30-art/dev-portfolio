@@ -150,11 +150,11 @@ function SunScene({ phase, onExit }: { phase: Phase; onExit: () => void }) {
       {/* Name plate */}
       <motion.div
         className="entry-nameplate"
-        initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
+        initial={{ opacity: 0, y: 14 }}
         animate={
           phase === "out"
-            ? { opacity: 0, y: -14, filter: "blur(6px)" }
-            : { opacity: 1, y: 0, filter: "blur(0px)" }
+            ? { opacity: 0, y: -14 }
+            : { opacity: 1, y: 0 }
         }
         transition={{ duration: phase === "out" ? 0.5 : 0.7, ease: ENTRY_EASE, delay: phase === "out" ? 0 : 0.25 }}
       >
@@ -204,11 +204,11 @@ function MoonScene({ phase, onExit }: { phase: Phase; onExit: () => void }) {
       {/* Name plate */}
       <motion.div
         className="entry-nameplate"
-        initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
+        initial={{ opacity: 0, y: 14 }}
         animate={
           phase === "out"
-            ? { opacity: 0, y: -14, filter: "blur(6px)" }
-            : { opacity: 1, y: 0, filter: "blur(0px)" }
+            ? { opacity: 0, y: -14 }
+            : { opacity: 1, y: 0 }
         }
         transition={{ duration: phase === "out" ? 0.5 : 0.7, ease: ENTRY_EASE, delay: phase === "out" ? 0 : 0.25 }}
       >

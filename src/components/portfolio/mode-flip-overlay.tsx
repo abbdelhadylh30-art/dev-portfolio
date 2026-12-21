@@ -74,7 +74,7 @@ export function ModeFlipOverlay() {
         }
         transition={
           swapped
-            ? { duration: IRIS_MS / 1000, ease: [0.16, 1, 0.3, 1], delay: 0.02 }
+            ? { duration: IRIS_MS / 1000, ease: [0.22, 1, 0.36, 1], delay: 0.02 }
             : { duration: COVER_MS / 1000, ease: [0.65, 0, 0.35, 1] }
         }
       >
