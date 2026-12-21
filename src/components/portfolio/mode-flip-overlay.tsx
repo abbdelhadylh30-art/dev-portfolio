@@ -78,14 +78,16 @@ export function ModeFlipOverlay() {
             : { duration: COVER_MS / 1000, ease: [0.65, 0, 0.35, 1] }
         }
       >
-        {/* Celestial glyph surfacing at the seal's midpoint */}
+        {/* Celestial glyph surfacing at the seal's midpoint. Opacity/scale
+            only — animating filter: blur() re-rasterizes the overlay on
+            every frame of the flip (see Reveal for the same reasoning). */}
         <motion.span
           className={`flip-glyph ${toSun ? "flip-glyph--sun" : "flip-glyph--moon"}`}
-          initial={{ opacity: 0, scale: 0.6, filter: "blur(4px)" }}
+          initial={{ opacity: 0, scale: 0.6 }}
           animate={
             swapped
-              ? { opacity: 0, scale: 1.35, filter: "blur(6px)" }
-              : { opacity: 1, scale: 1, filter: "blur(0px)" }
+              ? { opacity: 0, scale: 1.35 }
+              : { opacity: 1, scale: 1 }
           }
           transition={{
             duration: swapped ? IRIS_MS / 1000 : COVER_MS / 1000,
