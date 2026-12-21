@@ -18,9 +18,19 @@ import {
 import { Button } from "@/components/ui/button";
 import { profile } from "@/lib/portfolio-data";
 import { SectionHeading } from "@/components/portfolio/section-heading";
-import { ContactForm } from "@/components/portfolio/contact-form";
+import dynamic from "next/dynamic";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/analytics";
+
+/* The form (react-hook-form + zod) is heavy and sits below the fold —
+   load it on demand so it stays out of the shared first-paint bundle. */
+const ContactForm = dynamic(
+  () =>
+    import("@/components/portfolio/contact-form").then((m) => ({
+      default: m.ContactForm,
+    })),
+  { loading: () => <div aria-hidden className="min-h-[28rem]" /> }
+);
 
 export function Contact() {
   const [copied, setCopied] = useState(false);

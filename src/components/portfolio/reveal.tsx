@@ -7,9 +7,12 @@ import { ReactNode } from "react";
  * ── Signature motion constants ────────────────────────────────────────
  * One easing + one duration own every first-paint and scroll reveal on
  * the site, so Business and Developer views share the same physical
- * "weight" when things appear. The long tail of cubic-bezier(.16,1,.3,1)
- * gives entrances an expo-like settle; a micro-scale adds depth so panels
- * arrive from slightly "behind" the page instead of sliding up flat.
+ * "weight" when things appear. The easing is the site-wide standard
+ * cubic-bezier(.22,1,.36,1) — the same curve every hover/flip/section
+ * transition already uses (24 call sites); it used to be .16,1,.3,1 here,
+ * which read as a subtly different "weight" from the rest of the page.
+ * A micro-scale adds depth so panels arrive from slightly "behind" the
+ * page instead of sliding up flat.
  *
  * Perf: deliberately opacity/transform-only. An earlier version also
  * animated filter: blur(4→0px); animating a filter forces the browser to
@@ -17,7 +20,7 @@ import { ReactNode } from "react";
  * single largest source of scroll jank in this codebase. The same
  * choreography reads just as good without it.
  */
-export const ENTRY_EASE = [0.16, 1, 0.3, 1] as const;
+export const ENTRY_EASE = [0.22, 1, 0.36, 1] as const;
 export const ENTRY_DURATION = 0.78;
 
 /** Reduced-motion twin: same choreography, near-instant. */
