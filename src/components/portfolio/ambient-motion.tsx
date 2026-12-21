@@ -3,18 +3,43 @@
 import { useEffect } from "react";
 
 /**
- * Performance guard: pauses any `.marquee-track` animation while its element
+ * Performance guard: pauses ambient infinite animations while their element
  * is outside the viewport (and resumes it when visible).
  *
  * Why: measured in headless Chromium, a single running CSS animation keeps
  * the compositor redrawing the whole frame at display refresh rate — on
  * modest hardware that costs a large fraction of a CPU core for motion the
- * user is not even looking at. Marquee is the only kept infinite animation;
- * this makes it free whenever it is offscreen.
+ * user is not even looking at. These loops are all compositor-safe
+ * (transform/opacity), but the hero alone runs ~8 of them, so the
+ * compositor never got to sleep at idle. Pausing each while offscreen makes
+ * idle pages genuinely idle.
+ *
+ * Scope: element-level animations only — inline styles cannot reach
+ * ::before/::after, so the pseudo-driven loops (.status-pulse::after,
+ * .aurora-bg::before/::after, .halo-pulse::before) stay always-on. They are
+ * individually negligible (a 2px dot, ≤0.22-opacity background washes, one
+ * FAB ring) and the heavy hitters below are the ones this guard exists for.
+ *
+ * Covered classes (compositor-safe transforms/opacity in globals.css):
+ *   .marquee-track    — skill/ticker marquee
+ *   .float-y / .float-a / .float-b / .float-c — ambient drift orbs
+ *   .pulse-slow       — pulsing glow orbs
+ *   .avatar-ring-spin — avatar gradient ring
  *
  * Re-scans the DOM on mutations because the paged router swaps sections
  * (and the Business ⇄ Developer flip swaps whole trees) without a reload.
  */
+
+const AMBIENT_SELECTOR = [
+  ".marquee-track",
+  ".float-y",
+  ".float-a",
+  ".float-b",
+  ".float-c",
+  ".pulse-slow",
+  ".avatar-ring-spin",
+].join(", ");
+
 export function AmbientMotionPause() {
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -31,7 +56,7 @@ export function AmbientMotionPause() {
 
     const observed = new WeakSet<Element>();
     const scan = () => {
-      document.querySelectorAll(".marquee-track").forEach((el) => {
+      document.querySelectorAll(AMBIENT_SELECTOR).forEach((el) => {
         if (observed.has(el)) return;
         observed.add(el);
         io.observe(el);
