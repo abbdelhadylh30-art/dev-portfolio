@@ -1,29 +1,13 @@
-/* Page content elements (keyed by the page ids in src/lib/site-pages.ts) */
+/* Page content elements (keyed by the page ids in src/lib/site-pages.ts).
+   Only the home sections are statically imported here — they ARE the first
+   paint. Every other section lives in src/lib/page-loaders.ts and becomes
+   its own on-demand chunk via PortfolioShell. */
 import { Hero } from "@/components/portfolio/hero";
 import { HighlightsStrip } from "@/components/portfolio/highlights-strip";
-import { ProcessStrip } from "@/components/portfolio/process-strip";
-import { TestimonialsStrip } from "@/components/portfolio/testimonials-strip";
-import { About } from "@/components/portfolio/about";
-import { Projects } from "@/components/portfolio/projects";
-import { ClientWork } from "@/components/portfolio/client-work";
-import { Skills } from "@/components/portfolio/skills";
-import { JourneyTimeline } from "@/components/portfolio/journey-timeline";
-import { ShippedStrip } from "@/components/portfolio/shipped-strip";
-import { NowSection } from "@/components/portfolio/now-section";
-import { Contact } from "@/components/portfolio/contact";
+import { ClientHero } from "@/components/portfolio/client-mode/client-hero";
+import { PortfolioShell } from "@/components/portfolio/portfolio-shell";
 import { projects } from "@/lib/portfolio-data";
 import { getMode } from "@/lib/mode-server";
-
-// Client ("Business") view
-import { ClientHero } from "@/components/portfolio/client-mode/client-hero";
-import { Services } from "@/components/portfolio/client-mode/services";
-import { Results } from "@/components/portfolio/client-mode/results";
-import { ClientProcess } from "@/components/portfolio/client-mode/client-process";
-import { ClientPricing } from "@/components/portfolio/client-mode/client-pricing";
-import { AboutLite } from "@/components/portfolio/client-mode/about-lite";
-import { TrustFaq } from "@/components/portfolio/client-mode/trust-faq";
-import { ClientContact } from "@/components/portfolio/client-mode/client-contact";
-import { PortfolioShell } from "@/components/portfolio/portfolio-shell";
 
 /**
  * Per-project social previews: a shared `?p=<slug>` deep link (copied from
@@ -106,52 +90,11 @@ export async function generateMetadata({
 export default async function Home() {
   const mode = await getMode();
 
-  /* One page per section — the paged portfolio. Both element sets are
-     shipped to the client; PortfolioShell decides which tree is live
-     (first paint follows this server mode so SSR + hydration match,
-     then the client store owns the Business ⇄ Developer flip). */
-  const clientElements: Record<string, React.ReactNode> = {
-    home: <ClientHero />,
-    services: <Services />,
-    results: <Results />,
-    process: <ClientProcess />,
-    pricing: <ClientPricing />,
-    about: <AboutLite />,
-    faq: <TrustFaq />,
-    contact: <ClientContact />,
-  };
-
-  const devElements: Record<string, React.ReactNode> = {
-    home: (
-      <>
-        <Hero />
-        <HighlightsStrip />
-      </>
-    ),
-    about: (
-      <>
-        <About />
-        <ProcessStrip />
-      </>
-    ),
-    work: <Projects />,
-    clients: (
-      <>
-        <ClientWork />
-        <TestimonialsStrip />
-      </>
-    ),
-    skills: (
-      <>
-        <Skills />
-        <ShippedStrip />
-      </>
-    ),
-    journey: <JourneyTimeline />,
-    now: <NowSection />,
-    contact: <Contact />,
-  };
-
+  /* The page trees now live in PortfolioShell (client) so every section
+     except "home" is a true on-demand chunk: if the element registry were
+     built here (server), every dynamic chunk reference would land in the
+     RSC flight payload and Next would ship ALL of them as eager <script>
+     tags — no saving at all. See src/lib/page-loaders.ts. */
   return (
     <div className="relative flex min-h-screen flex-col bg-background">
       {/* Subtle grain overlay — fixed, pointer-events-none */}
@@ -164,11 +107,7 @@ export default async function Home() {
           theme class), the paged router and all shared chrome. Mode
           switches are instant — the store flips and the other tree
           renders immediately. */}
-      <PortfolioShell
-        serverMode={mode}
-        clientElements={clientElements}
-        devElements={devElements}
-      />
+      <PortfolioShell serverMode={mode} />
     </div>
   );
 }
