@@ -2,27 +2,34 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 /**
- * Legacy-domain redirect: abdelhady-gabriel.vercel.app → www.abdelhadygabriel.me
+ * Non-canonical host redirects → abdelhadygabriel.me (the apex):
  *
- * The custom domain is live, but the project's old *.vercel.app URL still
- * serves 200s. Google has the old URL indexed, so every legacy URL must
- * permanently redirect (308) to the same path + query on the canonical
- * host. This is the server-side half of the site-move story, alongside
- * the canonical/OG/sitemap flip to SITE_URL (src/lib/site-url.ts).
+ *   • abdelhady-gabriel.vercel.app — the project's old *.vercel.app URL.
+ *     Google still has legacy URLs indexed, so every one must permanently
+ *     redirect (308) to the same path + query on the canonical host.
+ *   • www.abdelhadygabriel.me — the Vercel domain config already serves a
+ *     308 www → apex at the edge (verified 2026-12-20), but enforcing it
+ *     here too keeps code and platform config in agreement: if the domain
+ *     setting ever drifts again (it did once — the app was emitting www
+ *     canonicals while the edge redirected www → apex), requests still
+ *     land on the host the canonical tags point at.
  *
  * Why a middleware instead of next.config redirects: Next.js redirect
  * rules cannot match on the request host; middleware can.
  *
  * Safety:
- *  - Runs only when the exact legacy host is requested. Preview
+ *  - Runs only when the exact legacy/www hosts are requested. Preview
  *    deployments (abdelhady-gabriel-<hash>.vercel.app), localhost and
- *    the custom domains themselves are untouched.
+ *    the apex itself are untouched.
  *  - 308 = Permanent Redirect, method- and body-preserving; Googlebot
  *    treats it exactly like a 301 and transfers ranking signals.
  */
 
-const LEGACY_HOST = "abdelhady-gabriel.vercel.app";
-const CANONICAL_HOST = "www.abdelhadygabriel.me";
+const REDIRECT_HOSTS = new Set([
+  "abdelhady-gabriel.vercel.app",
+  "www.abdelhadygabriel.me",
+]);
+const CANONICAL_HOST = "abdelhadygabriel.me";
 
 export function middleware(request: NextRequest) {
   // Vercel fronts the app with a proxy: the real requested host lives in
@@ -34,7 +41,7 @@ export function middleware(request: NextRequest) {
     .split(":")[0]
     .toLowerCase();
 
-  if (host !== LEGACY_HOST) {
+  if (!REDIRECT_HOSTS.has(host)) {
     return NextResponse.next();
   }
 

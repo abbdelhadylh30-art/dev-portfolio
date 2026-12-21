@@ -1,22 +1,23 @@
 /**
  * The single source of truth for the site's canonical public URL.
  *
- * The production domain is www.abdelhadygabriel.me (the apex
- * abdelhadygabriel.me 308-redirects to www at the Vercel edge, so www
- * is the canonical host). Every absolute URL the site emits —
- * canonical tags, og:url, sitemap.xml, robots.txt, JSON-LD @ids and
- * the Atom feed — must resolve to this host, because that is the URL
- * we want Google to index and consolidate ranking signals on.
+ * The production domain is the apex abdelhadygabriel.me. Measured
+ * 2026-12-20 at the Vercel edge: www.abdelhadygabriel.me serves a 308
+ * redirect TO the apex (x-vercel-id confirmed), i.e. the platform's
+ * domain config treats the apex as primary — the opposite of what this
+ * file assumed before. Every absolute URL the site emits — canonical
+ * tags, og:url, sitemap.xml, robots.txt, JSON-LD @ids and the Atom
+ * feed — must resolve to the host that actually serves 200s, so
+ * crawlers consolidate ranking signals on one host and visitors from
+ * www links don't pay an extra redirect round-trip.
  *
  * Precedence:
  *  1. NEXT_PUBLIC_SITE_URL env var (override for local dev / previews)
- *  2. https://www.abdelhadygabriel.me (production default)
+ *  2. https://abdelhadygabriel.me (production default)
  *
- * Note: the legacy fallback chain used process.env.VERCEL_URL, which
- * resolves to the project's *.vercel.app alias on Vercel — that kept
- * canonicals pointed at abdelhady-gabriel.vercel.app after the custom
- * domain was connected, telling Google the old URL was the real one.
- * VERCEL_URL is deliberately no longer part of the chain.
+ * The middleware (src/middleware.ts) 308-redirects the two non-canonical
+ * hosts — www and the legacy abdelhady-gabriel.vercel.app — to the
+ * apex, keeping code and platform config in agreement.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.abdelhadygabriel.me")
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdelhadygabriel.me")
   .replace(/\/+$/, "");
