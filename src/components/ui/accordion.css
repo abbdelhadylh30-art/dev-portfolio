@@ -1,0 +1,47 @@
+/* =====================================================================
+   Accordion reveal — snappy, site-consistent.
+   Fixes the "sluggish FAQ" report: the reveal previously came from
+   tw-animate-css defaults (animate-accordion-down/up) — a 0.2s generic
+   ease-out height animation with no site easing. The site now owns the
+   timing:
+
+   - open  0.24s expo-out [0.22, 1, 0.36, 1] — the same curve as every
+     site reveal, so most of the motion lands in the first ~120ms and
+     the answer reads as a fast snap instead of a slow slide.
+   - close 0.16s accelerate-out — accordions should close quicker than
+     they open.
+   - the answer text fades in during the height animation, so it is
+     legible from the first frames rather than only after the clip
+     catches up.
+
+   Height keyframes carry NO fill-mode: after the open animation ends,
+   height returns to natural auto — nothing goes stale if fonts finish
+   loading, the viewport rotates, or the item re-renders taller.
+   Radix keeps the content mounted until animationend (it observes the
+   animation on this same element), so close still unmounts cleanly.
+
+   Only animates [data-slot="accordion-content"] (set in accordion.tsx);
+   reduced-motion visitors are covered by the global reduced-motion
+   overrides in globals.css.
+   ===================================================================== */
+[data-slot="accordion-content"][data-state="open"] {
+  animation: acc-open 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-slot="accordion-content"][data-state="closed"] {
+  animation: acc-close 0.16s cubic-bezier(0.4, 0, 1, 1);
+}
+[data-slot="accordion-content"][data-state="open"] > div {
+  animation: acc-fade 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes acc-open {
+  from { height: 0; }
+  to   { height: var(--radix-accordion-content-height, auto); }
+}
+@keyframes acc-close {
+  from { height: var(--radix-accordion-content-height, auto); }
+  to   { height: 0; }
+}
+@keyframes acc-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
